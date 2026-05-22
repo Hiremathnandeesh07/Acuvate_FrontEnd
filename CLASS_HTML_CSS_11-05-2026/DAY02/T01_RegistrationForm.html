@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      table {
+        margin: 40px auto;
+      }
+      table,
+      tr,
+      td {
+        border: 1px solid black;
+        border-collapse: collapse;
+      }
+      td {
+        padding: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <table>
+      <caption>
+        Student Registration Form
+      </caption>
+      <form action="" method="post">
+        <tr>
+          <td><label for="fname">First Name </label></td>
+          <td><input type="text" id="fname" name="fname" /></td>
+        </tr>
+
+        <tr>
+          <td>
+            <label for="lname">Last Name </label>
+          </td>
+          <td>
+            <input type="text" id="lname" name="lname" />
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <label for="birthday">Enter Date of Birth </label>
+          </td>
+          <td>
+            <input type="date" id="birthday" name="birthday" />
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="rollno">Enter your Roll Number </label></td>
+          <td><input type="number" id="rollno" name="rollno" /></td>
+        </tr>
+
+        <tr>
+          <td>
+            <label for="password">Enter the password </label>
+          </td>
+          <td>
+            <input type="password" name="password" id="password" />
+          </td>
+        </tr>
+
+        <tr>
+          <td rowspan="4"><span>Enter the Hobbies </span></td>
+        </tr>
+        <tr>
+          <td>
+            <input type="checkbox" id="hobby1" name="hobby1" value="cricket" />
+
+            <label for="hobby1">Playing Cricket </label>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <input type="checkbox" id="hobby2" name="hobby2" value="books" />
+
+            <label for="hobby1">Reading Books </label>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <input type="checkbox" id="hobby3" name="hobby3" value="pcgames" />
+
+            <label for="hobby1">Playing PC Games </label>
+          </td>
+        </tr>
+
+        <!--code for RADIO-->
+
+        <tr>
+          <td rowspan="2"><span>Enter Gender </span></td>
+          <td>
+            <input type="radio" name="gender" id="male" value="MALE" />
+            <label for="male">MALE</label>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <input type="radio" name="gender" id="female" value="FEMALE" />
+            <label for="female">FEMALE</label>
+          </td>
+        </tr>
+
+        <!-- code for drop down-->
+        <tr>
+          <td><label for="city">Enter the City </label></td>
+          <td>
+            <select id="city" name="city">
+              <option value="hyderabad">Hyderabad</option>
+              <option value="mumbai">Mumbai</option>
+              <option value="pune">Pune</option>
+            </select>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <label for="email">Enter yout Email Adress </label>
+          </td>
+          <td>
+            <input type="email" name="email" id="email" />
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <label for="email">Enter yout Email Adress </label>
+          </td>
+          <td>
+            <input type="email" name="email" id="email" />
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <label for="phnumber">Enter Ph no</label>
+          </td>
+          <td>
+            <input type="number" name="phnumber" id="phnumber" />
+          </td>
+        </tr>
+        <tr>
+          <td><label for="dateRegistration">Registration Date</label></td>
+          <td>
+            <input
+              type="datetime-local"
+              name="dateRegistration"
+              id="dateRegistration"
+            />
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" style="text-align: center">
+            <button type="submit">SUBMIT</button>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" style="text-align: center">
+            <button type="reset">RESET</button>
+          </td>
+        </tr>
+      </form>
+    </table>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Document</title>
+
+    <!-- Jquery CDN -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  </head>
+
+  <body>
+    <h1 id="demo">Hello world</h1>
+    <p style="display: none">
+      Lorem ipsum, dolor sit amet consectetur adipisicing elit. Blanditiis
+      mollitia sequi accusamus facilis dolore veniam earum odit rerum quam eos,
+      amet natus harum iusto enim, porro magni est sint et.
+    </p>
+    <button id="parafadein">Para fade in</button>
+    <button id="headingshow">fade out the Heading</button>
+    <h2>this is the second heading</h2>
+    <h2>First JQuery Demo</h2>
+
+    <script>
+      $(document).ready(function () {
+        $("#demo").html("hello hi");
+
+        // button to show and hide by clicking
+        $("#parafadein").click(function () {
+          $("p").fadeIn("slow", function () {
+            alert("he he he");
+          });
+        });
+
+        //toggle between show and hide every second
+        // setInterval(function () {
+        //   $("p").fadeToggle("slow");
+        // }, 1000);
+
+        $("#headingshow").click(function () {
+          $("h2").fadeOut("slow");
+        });
+      });
+    </script>
+  </body>
+</html>

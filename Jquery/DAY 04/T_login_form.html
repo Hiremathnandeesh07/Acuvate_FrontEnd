@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Form</title>
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 50px;
+      }
+      input {
+        display: block;
+        margin: 10px 0;
+        padding: 8px;
+        width: 200px;
+      }
+      button {
+        padding: 8px 15px;
+      }
+      #message{
+     margin-top: 15px;
+     font-weight: bold;
+   }    
+    </style>
+  </head>
+  <body>
+    <h2>Login Form</h2>
+    <input type="text" id="username" placeholder="Enter Username" />
+    <input type="password" id="password" placeholder="Enter Password" />
+    <button id="loginBtn">Login</button>
+    <p id="message"></p>
+    <script>
+      $("#loginBtn").click(function () {
+        let username = $("#username").val();
+        let password = $("#password").val();
+        // Check blank fields
+        if (username === "" || password === "") {
+          $("#message").text("Username or Password cannot be blank");
+        }
+        // Correct credentials
+        else if (username === "trainee" && password === "acuvate") {
+          $("#message").text("Welcome Trainee");
+        }
+        // Invalid credentials
+        else {
+          $("#message").text("Invalid user id/password ..!!");
+        }
+      });
+    </script>
+  </body>
+</html>

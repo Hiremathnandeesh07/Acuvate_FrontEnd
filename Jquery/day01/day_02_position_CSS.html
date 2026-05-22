@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        background-color: bisque;
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        box-sizing: border-box;
+      }
+      .box {
+        background-color: rgb(0, 239, 159);
+        height: 400px;
+        width: 400px;
+
+        position: relative;
+        top: 20px;
+        left: 20px;
+        /*for parent always give relative 
+
+        -- Moves element relative to its original position
+        
+        -- relative is often used as a parent container for absolute elements.
+        */
+      }
+
+      .minibox {
+        background-color: black;
+        width: 200px;
+        height: 200px;
+        position: absolute;
+        left: 20px;
+        top: 20px;
+        right: 20px;
+        /* this can be either relative or absolute 
+        
+        Element is removed from normal flow.
+
+        Positioned relative to:
+
+        nearest parent with:
+        - relative
+        - absolute
+        - fixed
+        - sticky
+
+        If no positioned parent exists → relative to entire page.
+
+        Here the box could go out of the parent box also. as it is ABSOLUTE.
+        
+        */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box"><div class="minibox"></div></div>
+  </body>
+</html>

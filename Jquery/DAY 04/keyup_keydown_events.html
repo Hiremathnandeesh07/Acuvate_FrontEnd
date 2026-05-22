@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <title>Key Events</title>
+    <style>
+      .container {
+        position: relative;
+        height: 300px;
+        border: 1px solid black;
+      }
+
+      .item {
+        height: 50px;
+        width: 50px;
+        border: 1px solid blue;
+        background-color: azure;
+        margin: 5px;
+        position: absolute; /* IMPORTANT for movement */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="item" id="box"></div>
+    </div>
+
+    <script>
+      let step = 10;
+
+
+     
+
+
+
+
+      // KEY DOWN -> moves continuously while holding key
+      $(document).keydown(function (e) {
+        let box = $("#box");
+
+        let left = box.position().left;
+        let top = box.position().top;
+
+        if (e.key === "ArrowRight") {
+          box.css("left", step + "px");
+        }
+        else if (e.key === "ArrowLeft") {
+          box.css("left", left - step + "px");
+        }
+        else if (e.key === "ArrowDown") {
+          box.css("top", top + step + "px");
+        }
+        else if (e.key === "ArrowUp") {
+          box.css("top", top - step + "px");
+        }
+      });
+
+      // KEY UP -> action when key released
+      $(document).keyup(function (e) {
+        console.log("Key released:", e.key);
+
+        // Example: change color when key released
+        $("#box").css("background-color", "lightgreen");
+      });
+    </script>
+  </body>
+</html>
+    <script>
+      $(".item").parent().css("background-color", "red");
+
+      $(".item").on("keydown", function () {
+        $(this).css("background-color", "yellow");
+      });
+    </script>
+  </body>
+</html>

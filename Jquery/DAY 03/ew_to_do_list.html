@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <title>Todo App</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        padding: 30px;
+      }
+
+      input {
+        padding: 8px;
+        width: 250px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        margin-bottom: 10px;
+        display: block;
+      }
+
+      #newLine {
+        padding: 8px 12px;
+        border: none;
+        background: #333;
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      #newLine:hover {
+        background: #555;
+      }
+
+      .todolist {
+        margin-top: 20px;
+      }
+
+      #items {
+        padding: 0;
+      }
+
+      #items li {
+        list-style: none;
+        padding: 10px;
+        margin-bottom: 8px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: black;
+      }
+
+      .taskText {
+        flex: 1;
+      }
+
+      button {
+        margin-left: 8px;
+        padding: 5px 10px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .pendingBtn {
+        background: #333;
+        color: white;
+      }
+
+      .deleteBtn {
+        background: red;
+        color: white;
+      }
+
+      #taskCount {
+        margin-top: 15px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ✅ Name Input -->
+    <input type="text" id="userName" placeholder="Enter your name..." />
+
+    <p id="greeting"></p>
+
+    <!-- ✅ Date Display -->
+    <p id="todayDate"></p>
+
+    <input type="text" id="taskData" placeholder="Enter task..." />
+    <button id="newLine">Add Task</button>
+
+    <div class="todolist">
+      <ul id="items"></ul>
+    </div>
+
+    <p id="taskCount">Pending Tasks: 0</p>
+
+    <script>
+      let userName = "";
+
+      // listen to name input
+      $("#userName").on("input", function () {
+        userName = $(this).val().trim();
+
+        if (userName !== "") {
+          $("#greeting").text("Hello, boy " + userName);
+        } else {
+          $("#greeting").text("");
+        }
+      });
+
+      let tasks = [];
+
+      // ✅ Set Today's Date
+      function setDate() {
+        let today = new Date();
+        let formatted =
+          today.getDate() +
+          "/" +
+          (today.getMonth() + 1) +
+          "/" +
+          today.getFullYear();
+
+        $("#todayDate").text("Date: " + formatted);
+      }
+
+      function renderTasks() {
+        $("#items").empty();
+
+        let pendingCount = 0;
+
+        tasks.forEach((task, index) => {
+          if (task.status === "pending") pendingCount++;
+
+          $("#items").append(`
+          <li data-index="${index}"
+              style="background-color: ${
+                task.status === "done" ? "lightgreen" : "#ffc107"
+              }">
+              
+            <span class="taskText">${task.text}</span>
+
+            <button class="pendingBtn">
+              ${task.status === "done" ? "Done" : "Pending"}
+            </button>
+
+            <button class="deleteBtn">Delete</button>
+
+          </li>
+        `);
+        });
+
+        $("#taskCount").text("Pending Tasks: " + pendingCount);
+      }
+
+      function addTask() {
+        let input = $("#taskData").val();
+
+        if (input && input.trim() !== "") {
+          tasks.push({
+            text: input,
+            status: "pending",
+          });
+
+          $("#taskData").val("");
+          renderTasks();
+        }
+      }
+
+      // click
+      $("#newLine").click(addTask);
+
+      // enter
+      $("#taskData").keydown(function (e) {
+        if (e.key === "Enter") {
+          addTask();
+        }
+      });
+
+      // delete
+      $("#items").on("click", ".deleteBtn", function () {
+        let index = $(this).parent().data("index");
+
+        tasks.splice(index, 1);
+        renderTasks();
+      });
+
+      // toggle pending/done
+      $("#items").on("click", ".pendingBtn", function () {
+        let index = $(this).parent().data("index");
+
+        tasks[index].status =
+          tasks[index].status === "pending" ? "done" : "pending";
+
+        renderTasks();
+      });
+
+      // ✅ Call date on page load
+      setDate();
+    </script>
+  </body>
+</html>

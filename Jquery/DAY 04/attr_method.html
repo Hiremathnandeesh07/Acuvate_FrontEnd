@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+      integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <title>Document</title>
+  </head>
+  <style>
+    img {
+      height: 300px;
+      width: 400px;
+      border: 2px solid black;
+      border-radius: 20%;
+      border-style: dotted;
+    }
+  </style>
+  <body>
+    <img
+      id="myimg"
+      src="../DAY 04/romischmidswitzerland-puppy-10262336_1920.jpg"
+      alt=""
+      srcset=""
+    />
+    <button class="setfarmer">Set Farmer Image</button>
+    <button class="setdoctor">Set Doctor Image</button>
+    <button class="setlawyer">Set lawyer Image</button>
+
+    <script>
+      $(".setfarmer").on("click", function () {
+        $("#myimg").attr("src", "../DAY 04/farmer.jpeg").hide().fadeIn(1000);
+      });
+
+      $(".setdoctor").on("click", function () {
+        $("#myimg").attr("src", "../DAY 04/doctor.jpeg").hide().fadeIn(1000);
+      });
+
+      $(".setlawyer").on("click", function () {
+        $("#myimg").attr("src", "../DAY 04/lawyer.jpeg").hide().fadeIn(1000);
+      });
+    </script>
+  </body>
+</html>

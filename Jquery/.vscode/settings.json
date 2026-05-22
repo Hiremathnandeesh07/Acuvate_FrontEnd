@@ -1,0 +1,16 @@
+"editor_background_by_path.backgrounds": [
+  {
+    "pattern": "dog",
+    "url": "file:///C:/Users/nandeesh.hiremath/Downloads/259871840993538277-removebg-preview.png"
+  },
+  {
+    "pattern": ".*kitten.*app\\.js$",
+    "url": "file:///C:/Users/nandeesh.hiremath/Downloads/259871840993538277-removebg-preview.png",
+    "background-size": "300px auto",
+    "opacity": 0.05,
+    "background-repeat": "repeat"
+  }
+],
+"vscode_custom_css.imports": [
+  "file:///C:/Users/nandeesh.hiremath/.vscode-wallpaper-pro/wallpaper-styles.css"
+]

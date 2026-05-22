@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+      integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <title>Document</title>
+    <style>
+      .namebox {
+        margin: 10px;
+        background-color: antiquewhite;
+        padding: 10px;
+        border: 3px solid rgb(242, 205, 156);
+      }
+      .radioSection {
+        display: flex;
+        justify-content: left;
+        background-color: antiquewhite;
+        padding: 10px;
+        border: 3px solid rgb(242, 205, 156);
+      }
+      button {
+        margin: 10px;
+        background-color: antiquewhite;
+        padding: 10px;
+        border: 3px solid rgb(242, 205, 156);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="namebox">
+      <input type="text" name="fname" id="fname" placeholder="enter the name" />
+    </div>
+
+    <div class="radioSection">
+      <input
+        type="radio"
+        name="designation"
+        id="SoftwareDeveloper"
+        value="SoftwareDeveloper"
+      />
+      <label for="SoftwareDeveloper">Software Developer</label>
+
+      <input type="radio" name="designation" id="TeamLead" value="TeamLead" />
+      <label for="TeamLead">Team Lead</label>
+
+      <input type="radio" name="designation" id="Manager" value="Manager" />
+      <label for="Manager">Manager</label>
+
+      <input type="radio" name="designation" value="other" />
+      <label for="other">other</label>
+    </div>
+    <input
+      style="display: none"
+      type="text"
+      id="otherdesignation"
+      name="designation"
+      placeholder="enter the other designation"
+    />
+    <button class="submit">submit</button>
+    <button class="reset">Reset</button>
+    <span class="displayName"></span>
+
+    <script>
+      let firstName = "";
+      $("#fname").on("input", function () {
+        firstName = $(this).val();
+      });
+
+      let otherDesig = "";
+      $("input[name='designation']").change(function () {
+        if ($(this).val() === "other") {
+          $("#otherdesignation").show();
+        } else {
+          $("otherdesignation").hide().val("");
+          otherDesig = $(this).val();
+        }
+      });
+
+      //updating the otherDesig when user enters in other
+      $("#otherdesignation").on("input", function () {
+        otherDesig = $(this).val();
+      });
+
+      // handling the enter button also
+      $("#fname, input[name='designation'], #otherdesignation").on(
+        "keydown",
+        function (e) {
+          if (e.key === "Enter") {
+            let selected = $("input[name='designation']:checked").val();
+            if (!selected) {
+              alert("please enter the designation");
+            } else {
+              $(".submit").click();
+            }
+          }
+        }
+      );
+
+      //submit button
+      $(".submit").on("click", function () {
+        $(".displayName").html(
+          `Hi ${firstName} welcome!!   your designation is  ${otherDesig}`
+        );
+      });
+
+      // reset button
+
+      $(".reset").click(() => {
+        $("#fname").val(""); // use val, not html
+
+        $("input[name='designation']").prop("checked", false); // clear radio/checkbox
+
+        $("#otherdesignation").hide().val(""); // ✅ also reset this
+        $(".displayName").html("");
+        firstName = ""; // ✅ reset variables too
+        otherDesig = "";
+      });
+    </script>
+  </body>
+</html>

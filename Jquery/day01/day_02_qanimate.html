@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+      integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <title>Document</title>
+    <style>
+      .animate1 {
+        width: 300px;
+        height: 300px;
+        background-color: black;
+        position: relative;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="animate1">this is the box 1</div>
+    <button id="movebox1">move box 1</button>
+
+    <script>
+      $("#movebox1").click(() => {
+        $(".animate1").animate({
+          left: "200px",
+          top: "200px",
+        });
+      });
+    </script>
+  </body>
+</html>

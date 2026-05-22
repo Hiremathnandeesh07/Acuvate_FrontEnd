@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz App</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f3;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .quiz-wrap { width: 100%; max-width: 520px; }
+
+    .progress-bar-bg {
+      height: 4px;
+      background: #e0dfd8;
+      border-radius: 99px;
+      margin-bottom: 1.5rem;
+    }
+    .progress-bar-fill {
+      height: 4px;
+      background: #7F77DD;
+      border-radius: 99px;
+      transition: width 0.4s ease;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 0.5px solid #d3d1c7;
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+    .q-counter { font-size: 13px; color: #888780; }
+
+    .timer-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 99px;
+      border: 0.5px solid #b4b2a9;
+      color: #2c2c2a;
+      transition: all 0.3s;
+    }
+    .timer-pill.urgent {
+      background: #FCEBEB;
+      color: #A32D2D;
+      border-color: #F09595;
+    }
+
+    #question-text {
+      font-size: 17px;
+      font-weight: 500;
+      color: #2c2c2a;
+      margin: 0 0 1.25rem;
+      line-height: 1.5;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 0.5px solid #d3d1c7;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      font-size: 15px;
+      color: #2c2c2a;
+      user-select: none;
+    }
+    .opt-label:hover { border-color: #b4b2a9; background: #f5f5f3; }
+    .opt-label.selected { border-color: #7F77DD; background: #EEEDFE; color: #3C3489; }
+    .opt-label.correct  { border-color: #3B6D11; background: #EAF3DE; color: #27500A; }
+    .opt-label.wrong    { border-color: #A32D2D; background: #FCEBEB; color: #791F1F; }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 0.5px solid currentColor;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 500;
+      flex-shrink: 0;
+      opacity: 0.6;
+    }
+    .opt-label.selected .opt-letter { opacity: 1; }
+    .opt-label input { display: none; }
+
+    .next-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 8px;
+      background: #534AB7;
+      color: #fff;
+      border: none;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .next-btn:hover { background: #3C3489; }
+    .next-btn:active { transform: scale(0.98); }
+    .next-btn:disabled {
+      background: #d3d1c7;
+      color: #888780;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .err-msg {
+      font-size: 13px;
+      color: #A32D2D;
+      margin-top: 10px;
+      display: none;
+      text-align: center;
+    }
+
+    /* Result screen */
+    .result-wrap { text-align: center; padding: 1rem 0; }
+    .score-ring { margin: 0 auto 1.25rem; width: 100px; height: 100px; display: block; }
+    .score-label { font-size: 15px; color: #888780; margin-bottom: 0.25rem; }
+    .score-big { font-size: 32px; font-weight: 500; color: #2c2c2a; }
+    .score-msg { font-size: 14px; color: #888780; margin: 0.75rem 0 1.5rem; }
+
+    .restart-btn {
+      padding: 10px 28px;
+      border-radius: 8px;
+      border: 0.5px solid #b4b2a9;
+      background: transparent;
+      font-size: 14px;
+      cursor: pointer;
+      color: #2c2c2a;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+    .restart-btn:hover { background: #f5f5f3; }
+  </style>
+</head>
+<body>
+
+<div class="quiz-wrap">
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progress" style="width:0%"></div>
+  </div>
+
+  <div class="card" id="quiz-card">
+    <div class="top-row">
+      <span class="q-counter" id="q-counter">Question 1 of 3</span>
+      <div class="timer-pill" id="timer-pill">
+        <i class="ti ti-clock" aria-hidden="true" style="font-size:15px"></i>
+        <span id="timer-text">10s</span>
+      </div>
+    </div>
+
+    <p id="question-text"></p>
+
+    <div class="options-grid" id="options"></div>
+
+    <button class="next-btn" id="next-btn">
+      <span id="btn-label">Next</span>
+      <i class="ti ti-arrow-right" aria-hidden="true" style="font-size:16px"></i>
+    </button>
+
+    <div class="err-msg" id="err-msg">
+      <i class="ti ti-alert-circle" aria-hidden="true"></i>
+      Please pick an option to continue.
+    </div>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    {
+      q: "What does HTML stand for?",
+      opts: ["Hyper Text Markup Language", "High Transfer Machine Language", "Hyper Tool Multi Language", "Home Text Markup Language"],
+      ans: 0
+    },
+    {
+      q: "Which HTML tag is used to create a hyperlink?",
+      opts: ["<link>", "<a>", "<href>", "<url>"],
+      ans: 1
+    },
+    {
+      q: "Which tag is used to insert an image in HTML?",
+      opts: ["<picture>", "<img>", "<image>", "<src>"],
+      ans: 2
+    },
+  ];
+
+  const letters = ["A", "B", "C", "D"];
+  let idx = 0, score = 0, selected = null, timeLeft = 10, timer = null, answered = false;
+
+  function $(id) { return document.getElementById(id); }
+
+  function esc(s) {
+    return s.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function loadQuestion() {
+    answered = false;
+    selected = null;
+    $("err-msg").style.display = "none";
+
+    const q = questions[idx];
+    $("q-counter").textContent = `Question ${idx + 1} of ${questions.length}`;
+    $("progress").style.width = (idx / questions.length * 100) + "%";
+    $("question-text").textContent = q.q;
+    $("options").innerHTML = "";
+
+    q.opts.forEach((opt, i) => {
+      const lbl = document.createElement("label");
+      lbl.className = "opt-label";
+      lbl.innerHTML = `
+        <input type="radio" name="opt" value="${i}">
+        <span class="opt-letter">${letters[i]}</span>
+        <span>${esc(opt)}</span>
+      `;
+      lbl.addEventListener("click", () => {
+        if (answered) return;
+        selectOption(i);
+      });
+      $("options").appendChild(lbl);
+    });
+
+    $("btn-label").textContent = idx === questions.length - 1 ? "See results" : "Next";
+    $("next-btn").disabled = false;
+    $("timer-pill").classList.remove("urgent");
+    startTimer();
+  }
+
+  function selectOption(i) {
+    selected = i;
+    document.querySelectorAll(".opt-label").forEach((l, j) => {
+      l.classList.toggle("selected", j === i);
+    });
+    $("err-msg").style.display = "none";
+  }
+
+  function startTimer() {
+    clearInterval(timer);
+    timeLeft = 10;
+    $("timer-text").textContent = timeLeft + "s";
+
+    timer = setInterval(() => {
+      timeLeft--;
+      $("timer-text").textContent = timeLeft + "s";
+      if (timeLeft <= 3) $("timer-pill").classList.add("urgent");
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        revealAnswer();
+      }
+    }, 1000);
+  }
+
+  function revealAnswer() {
+    answered = true;
+    clearInterval(timer);
+    const correct = questions[idx].ans;
+
+    document.querySelectorAll(".opt-label").forEach((l, i) => {
+      if (i === correct) l.classList.add("correct");
+      else if (i === selected && i !== correct) l.classList.add("wrong");
+      l.classList.remove("selected");
+    });
+
+    if (selected === correct) score++;
+  }
+
+  function showResult() {
+    clearInterval(timer);
+    $("progress").style.width = "100%";
+
+    const pct = Math.round(score / questions.length * 100);
+    const r = 42;
+    const circ = 2 * Math.PI * r;
+    const dash = circ * pct / 100;
+    const msgs = [
+      "Keep practicing — you've got this!",
+      "Good effort! Review the ones you missed.",
+      "Great work! You really know your HTML!",
+      "Perfect score! HTML master!"
+    ];
+    const msgIdx = score === 0 ? 0 : score === 1 ? 1 : score === 2 ? 2 : 3;
+
+    $("quiz-card").innerHTML = `
+      <div class="result-wrap">
+        <svg class="score-ring" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="${r}" fill="none" stroke="#e0dfd8" stroke-width="8"/>
+          <circle cx="50" cy="50" r="${r}" fill="none" stroke="#7F77DD" stroke-width="8"
+            stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}"
+            stroke-dashoffset="${(circ / 4).toFixed(1)}"
+            stroke-linecap="round"/>
+          <text x="50" y="55" text-anchor="middle" font-size="18" font-weight="500" fill="#534AB7">${pct}%</text>
+        </svg>
+        <div class="score-label">Your score</div>
+        <div class="score-big">${score} / ${questions.length}</div>
+        <p class="score-msg">${msgs[msgIdx]}</p>
+        <button class="restart-btn" onclick="restart()">
+          <i class="ti ti-refresh" aria-hidden="true" style="font-size:15px"></i>
+          Try again
+        </button>
+      </div>
+    `;
+  }
+
+  function advance() {
+    if (!answered) {
+      if (selected === null) {
+        $("err-msg").style.display = "block";
+        return;
+      }
+      revealAnswer();
+      setTimeout(() => { step(); }, 700);
+    } else {
+      step();
+    }
+  }
+
+  function step() {
+    idx++;
+    if (idx < questions.length) loadQuestion();
+    else showResult();
+  }
+
+  function restart() {
+    idx = 0;
+    score = 0;
+    selected = null;
+    answered = false;
+
+    $("quiz-card").innerHTML = `
+      <div class="top-row">
+        <span class="q-counter" id="q-counter"></span>
+        <div class="timer-pill" id="timer-pill">
+          <i class="ti ti-clock" aria-hidden="true" style="font-size:15px"></i>
+          <span id="timer-text"></span>
+        </div>
+      </div>
+      <p id="question-text"></p>
+      <div class="options-grid" id="options"></div>
+      <button class="next-btn" id="next-btn">
+        <span id="btn-label"></span>
+        <i class="ti ti-arrow-right" aria-hidden="true" style="font-size:16px"></i>
+      </button>
+      <div class="err-msg" id="err-msg">
+        <i class="ti ti-alert-circle" aria-hidden="true"></i>
+        Please pick an option to continue.
+      </div>
+    `;
+
+    $("progress").style.width = "0%";
+    $("next-btn").addEventListener("click", advance);
+    loadQuestion();
+  }
+
+  $("next-btn").addEventListener("click", advance);
+  loadQuestion();
+</script>
+
+</body>
+</html>

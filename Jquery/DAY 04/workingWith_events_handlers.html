@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+  <head>
+    <title>jQuery Events</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+      $(document).ready(function () {
+        // Click Event
+        $("#btn").click(function () {
+          $("#msg").text("Button Clicked");
+        });
+
+        // Double Click Event
+        $("#box").dblclick(function () {
+          $(this).css("background", "orange");
+        });
+
+        // Mouse Events
+        $("#box").mouseenter(function () {
+          $(this).css("background", "lightgreen");
+        });
+
+        $("#box").mouseleave(function () {
+          $(this).css("background", "lightblue");
+        });
+
+        // Keyboard Events
+        $("#txt").keyup(function () {
+          $("#result").text($(this).val());
+        });
+
+        // Focus and Blur
+        $("#txt").focus(function () {
+          $(this).css("background", "lightgreen");
+        });
+
+        $("#txt").blur(function () {
+          $(this).css("background", "white");
+        });
+      });
+
+      
+    </script>
+
+    <style>
+      #box {
+        width: 200px;
+        height: 100px;
+        background: lightblue;
+        margin-top: 20px;
+        text-align: center;
+        line-height: 100px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <button id="btn">Click Me</button>
+
+    <p id="msg"></p>
+
+    <div id="box">Double Click Me</div>
+
+    <br /><br />
+
+    <input type="text" id="txt" placeholder="Type something" />
+
+    <p>Typed Text: <span id="result"></span></p>
+  </body>
+</html>

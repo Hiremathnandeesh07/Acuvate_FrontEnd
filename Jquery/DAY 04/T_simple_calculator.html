@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+      integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <style>
+      input {
+        height: 50px;
+        width: 50px;
+        border-radius: 50%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="numContainer">
+      <input type="number" id="num1" name="num1" />
+      <span id="operator" style="font-size: xx-large; color: red"> ? </span>
+      <input type="number" id="num2" name="num2" />
+      <span>=</span>
+      <span id="results"></span>
+    </div>
+
+    <button class="dosum">SUM</button>
+    <button class="doproduct">PRODUCT</button>
+    <button class="dodivision">DIVISION</button>
+    <button class="dosubtraction">SUBTRACTION</button>
+
+    <script>
+      let valA = "";
+      let valB = "";
+
+      // SUM
+      $(".dosum").on("click", function () {
+        valA = $("#num1").val();
+        valB = $("#num2").val();
+        if (!valA || !valB) {
+          alert("please enter the numbers ..");
+        } else {
+          $("#operator").hide().fadeIn(1000).html("+");
+          $("#results").html(Number(valA) + Number(valB));
+        }
+      });
+
+      // PRODUCT
+      $(".doproduct").on("click", function () {
+        valA = $("#num1").val();
+        valB = $("#num2").val();
+        if (!valA || !valB) {
+          alert("please enter the numbers ..");
+        } else {
+          $("#operator").hide().fadeIn(1000).html("X");
+          $("#results").html(Number(valA) * Number(valB));
+        }
+      });
+
+      // DIVISION
+      $(".dodivision").on("click", function () {
+        valA = $("#num1").val();
+        valB = $("#num2").val();
+        if (!valA || !valB) {
+          alert("please enter the numbers ..");
+        } else {
+          $("#operator").hide().fadeIn(1000).html("/");
+          $("#results").html(Number(valA) / Number(valB));
+        }
+      });
+
+      // SUBTRACTION
+      $(".dosubtraction").on("click", function () {
+        valA = $("#num1").val();
+        valB = $("#num2").val();
+        if (!valA || !valB) {
+          alert("please enter the numbers ..");
+        } else {
+          $("#operator").hide().fadeIn(1000).html("-");
+          $("#results").html(Number(valA) - Number(valB));
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+      integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <title>Document</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        padding: 30px;
+      }
+
+      #taskData {
+        padding: 8px;
+        width: 250px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        outline: none;
+      }
+
+      #newLine {
+        padding: 8px 12px;
+        margin-left: 5px;
+        border: none;
+        background: #333;
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      #newLine:hover {
+        background: #555;
+      }
+
+      .todolist {
+        margin-top: 20px;
+      }
+
+      #items {
+        padding: 0;
+      }
+
+      #items li {
+        list-style: none;
+        background: white;
+        padding: 10px;
+        margin-bottom: 8px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .taskText {
+        flex: 1;
+        cursor: pointer;
+      }
+
+      button {
+        margin-left: 8px;
+        padding: 5px 10px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .pendingBtn {
+        background: #ffc107;
+      }
+
+      .deleteBtn {
+        background: #e74c3c;
+        color: white;
+      }
+
+      .deleteBtn:hover {
+        background: #c0392b;
+      }
+    </style>
+  </head>
+  <body>
+    <p id="curDate"></p>
+    <input
+      type="text"
+      id="taskData"
+      name="taskData"
+      placeholder="Enter the task Details"
+    />
+    <!-- <button id="newLine">Click to add new Item</button> -->
+    <div class="todolist">
+      <ul id="items"></ul>
+    </div>
+    <span id="counts">Pending Tasks : 0</span>
+
+    <script>
+      let todoData = [];
+      let countPendingTasks = 0;
+
+      $().ready(() => {
+        setInterval(() => {
+          let date = new Date();
+          $("p").html(date);
+        }, 1000);
+      });
+      // add task functionality
+      function addTask() {
+        let input = $("#taskData").val();
+
+        if (input && input.trim() !== "") {
+          let index = todoData.length;
+          $("#items").append(
+            `<li data-index="${index} style="background-color: lightsalmon;">
+                <span class="taskText">${input}</span>
+                    <button class="pendingBtn">Pending</button>
+                    <button class="deleteBtn">Delete</button>
+                    <button class="undoBtn">Undo Task</button>
+            </li> `
+          );
+        }
+        todoData.push({ task: input, status: "pending" });
+        countPendingTasks++;
+        $("#counts").html(`Pending Tasks : ${countPendingTasks}`);
+
+        $("#taskData").val("");
+        printArray();
+      }
+
+      // handling the add task event
+      // $("#newLine").click(addTask);
+      $("#taskData").keypress((e) => {
+        if (e.which === 13) {
+          // 13 means Enter
+          addTask();
+        }
+      });
+
+      $("#items").on("click", ".deleteBtn", function () {
+        $(this).parent().remove();
+
+        let list = $(this).parent();
+        let index = list.data("data-index");
+
+        todoData.splice(index, 1);
+
+        countPendingTasks--;
+        $("#counts").html(`Pending Tasks : ${countPendingTasks}`);
+      });
+
+      $("#items").on("click", ".taskText", function () {
+        $(this).css("text-decoration", "line-through");
+        $(this).parent().css("background-color", "lightgreen");
+        $(this).siblings(".pendingBtn").html("Done");
+
+        let li = $(this).parent();
+        let index = li.data("index");
+        todoData[index].status = "done"; // ✅ update array
+      });
+
+      $("#items").on("click", ".undoBtn", function () {
+        $(this).siblings(".taskText").css("text-decoration", "none");
+        $(this).parent().css("background-color", "lightsalmon");
+        $(this).siblings(".pendingBtn").html("Pending");
+
+        let li = $(this).parent();
+        let index = li.data("index");
+        todoData[index].status = "pending"; // ✅ update array
+      });
+
+      // function printArray() {
+      //   todoData.forEach((element) => {
+      //     document.write(element.task + element.status);
+      //   });
+      // }
+    </script>
+  </body>
+</html>

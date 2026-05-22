@@ -1,0 +1,126 @@
+ *{
+        margin: 0;
+        padding: 0;
+        background-color: rgb(255, 247, 234);
+    }
+
+        html {
+            scroll-behavior: smooth;
+        }
+        
+
+    .navbar{
+        display: flex;
+        flex-direction: column;
+        justify-content:space-between;
+        align-items: center;
+         padding: 15px 40px;   
+    }
+    
+    .logo{
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+    .image-box{
+        height: 300px;
+        width: 300px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin-bottom: 20px;
+        margin-top: 20px;
+        box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.3);
+    }
+    
+.image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+}
+
+
+
+
+    .nav-links {
+    list-style: none;
+    gap: 20px;
+    display: flex;
+    gap: 25px;
+    }
+    
+
+    
+    .about {
+        padding: 15px 40px;
+        
+    
+    }
+
+    .section{
+    border: 1px solid black;
+    margin: 10px 10px;
+    border-radius: 20px;
+    
+}
+    .skills {
+        padding: 15px 40px;
+        display: inline-block;
+        
+        
+       
+    }
+
+    .skills ul {
+        
+        justify-content:space-between;
+        list-style-type: none;
+        
+    }
+
+    .skills ul li {
+        background-color: bisque;
+ border: 1px solid rgb(239, 198, 117);
+ float: left;
+ margin: 10px;
+ padding: 10px;
+ 
+
+    }
+
+    .Experiance {
+        padding: 15px 40px;
+    }
+
+        .projects{
+            padding: 15px 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            
+
+           
+            
+        }
+
+    .project{
+        border: 1px solid rgb(239, 198, 117);
+        width: 150px ;
+        height: 150px ;
+    }
+    .projectName{
+        
+        background-color: bisque;
+        padding: 5px;
+    }
+    .projects h2{
+        flex-basis: 100%;
+    }
+    .contact{
+         padding: 15px 40px;
+    }
+    .submitForm {
+        padding: 10px;
+        border-style: 20%;
+        background-color: rgb(16, 166, 16);
+    }

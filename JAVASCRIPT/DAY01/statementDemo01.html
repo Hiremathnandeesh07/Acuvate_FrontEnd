@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <p id="demo"></p>
+    <button onclick="handler()">click me to get text</button>
+    <button onclick="handler1()">remove text</button>
+
+    <script>
+      function handler() {
+        document.getElementById("demo").innerHTML = "this is nandeesh hiremath";
+      }
+      function handler1() {
+        document.getElementById("demo").innerHTML = "";
+      }
+      
+    </script>
+  </body>
+</html>

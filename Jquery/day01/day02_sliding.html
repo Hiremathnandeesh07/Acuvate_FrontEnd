@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+      integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <title>Document</title>
+    <style>
+      p {
+        color: yellow;
+        background-color: black;
+        padding: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <img
+      id="img01"
+      src="stawberry.jpg"
+      style="height: 200px; width: auto; display: none"
+      alt="this is image"
+    />
+    <button id="showimg01">slide down and fade out</button>
+
+    <p id="para01" style="display: none">
+      Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quia
+      necessitatibus voluptates enim minima omnis accusantium nesciunt
+      praesentium id temporibus doloribus ea quidem molestiae quo at totam non
+      quod, earum ducimus?
+    </p>
+    <button id="slideDownParagraph">Slide down para</button>
+
+    <script>
+      $("#showimg01").click(() => {
+        $("#img01").slideDown(1000).fadeOut(2000);
+      });
+
+      $("#slideDownParagraph").click(() => {
+        $("#para01").slideDown(
+          {
+            duration: 1000,
+            easing: "easeOutBounce",
+          },
+          alert("this is the alert"),
+        );
+      });
+    </script>
+  </body>
+</html>

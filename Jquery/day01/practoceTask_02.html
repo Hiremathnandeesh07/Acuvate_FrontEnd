@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+      integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <title>Document</title>
+    <style>
+      .item {
+        height: 100px;
+        width: 100px;
+        background-color: aqua;
+        border: 1px solid black;
+      }
+      .menu {
+        height: 200px;
+        width: 200px;
+        border: 1px solid black;
+      }
+      .container {
+        display: flex;
+      }
+      button {
+        padding: 10px;
+        margin: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="updatingText">this is updating text</h1>
+    <button id="changetext">change text</button>
+    <button id="changeBcolor">change background colour of text and div</button>
+    <button id="addborders">
+      add border to table and paragraph, increse the link text font size
+    </button>
+    <p>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate,
+      facilis quia? Id suscipit quas maiores aliquid, distinctio et aut eum!
+      Cupiditate et obcaecati at, dicta tenetur earum voluptatem! A, repellat
+      culpa. Assumenda quasi mollitia culpa dolores tempore, sit autem soluta.
+      Aliquam illo nobis molestias voluptatibus et eveniet aut earum corrupti.
+    </p>
+    <h1 id="title">this is the changed colour to Red</h1>
+    <div class="menu">this is the class menu</div>
+    <div class="container">
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+    </div>
+
+    <table>
+      <tr>
+        <td>name</td>
+        <td>class</td>
+      </tr>
+      <tr>
+        <td>nandeesh</td>
+        <td>34</td>
+      </tr>
+    </table>
+
+    <a href="">this is link no one</a>
+    <a href="">this is link no two</a>
+
+    <script>
+      $("#changeBcolor").click(() => {
+        $(".item").css("background-color", "red");
+        $("#title").css("color", "red");
+      });
+      $(() => {
+        $(".menu").hide();
+      });
+      $("#addborders").click(() => {
+        $("table,p,tr,td").css("border", "2px solid black");
+        $("[href]").css("font-size", "xx-large");
+      });
+      $("#changetext").click(() => {
+        $("#updatingText").text("nandeesh");
+      });
+
+      // ading the new div element
+      $(() => {
+        $(".container").append(` <div class="item"></div>`);
+      });
+    </script>
+  </body>
+</html>

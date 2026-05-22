@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multimedia Gallery</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        text-align: center;
+      }
+
+      .gallery {
+        width: 80%;
+        margin: auto;
+      }
+
+      .media-box {
+        background-color: white;
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 10px;
+      }
+
+      img,
+      video {
+        border-radius: 10px;
+      }
+
+      p {
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Multimedia Gallery Page</h1>
+
+    <div class="gallery">
+      <!-- Image 1 -->
+      <div class="media-box">
+        <img
+          src="../../DAY01/tourismplaces/famousPlaces/ramoji film city.jpg"
+          alt="Beautiful nature scenery"
+          width="400"
+          height="250"
+        />
+
+        <p>Beautiful Nature View</p>
+      </div>
+
+      <!-- Image 2 -->
+      <div class="media-box">
+        <img
+          src="../../DAY01/tourismplaces/famousPlaces/husainsagar lake.jpg"
+          alt="Modern city buildings at night"
+          width="400"
+          height="250"
+        />
+
+        <p>City Lights at Night</p>
+      </div>
+
+      <div class="media-box">
+        <audio controls>
+          <source
+            src="../../DAY02/T03_AudioVideo/lean-on-marimba-remix-of-major-lazer-dj-snake-45895-46248-48407.mp3"
+            type="audio/mp3"
+          />
+          Your browser does not support the audio element.
+        </audio>
+
+        <p>Relaxing Background Music</p>
+      </div>
+
+      <!-- Video -->
+      <div class="media-box">
+        <video width="500" height="300" controls>
+          <source
+            src="../../DAY02/T03_AudioVideo/8901311-uhd_4096_2160_25fps.mp4"
+            type="video/mp4"
+          />
+          Your browser does not support the video tag.
+        </video>
+
+        <p>Sample Travel Video</p>
+      </div>
+    </div>
+  </body>
+</html>

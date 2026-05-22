@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <p id="para">
+      Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum
+      veritatis sapiente incidunt sit reiciendis voluptatum, eos esse vero
+      voluptatibus quis ea nisi architecto aut minus quia illum excepturi nam
+      labore!
+    </p>
+    <button class="on" onclick="DarkOn()">DarkMode</button>
+    <button class="off" onclick="DarkOff()">LightMode</button>
+
+    <script>
+      function DarkOn() {
+        document.body.style.backgroundColor = "black";
+        document.querySelector("#para").style.color = "white";
+
+        document.querySelector(".on").style.display = "none"; // Hide ON button
+        document.querySelector(".off").style.display = "block"; // Show OFF button
+      }
+
+      function DarkOff() {
+        document.body.style.backgroundColor = "white";
+        document.querySelector("#para").style.color = "black";
+
+        document.querySelector(".off").style.display = "none"; // Hide OFF button
+        document.querySelector(".on").style.display = "block"; // Show ON button
+      }
+    </script>
+  </body>
+</html>

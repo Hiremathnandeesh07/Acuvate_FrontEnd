@@ -1,0 +1,21 @@
+<!-- Prevent Link opening using preventDefault() -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+      $(document).ready(function () {
+        $("#link").click(function (e) {
+          e.preventDefault(); // it will goto google.com if this is in comment
+          alert("Link Opening Blocked");
+        });
+      });
+    </script>
+    <a href="https://google.com" id="link">Open Google</a>
+  </body>
+</html>

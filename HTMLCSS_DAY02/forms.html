@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .formcontainer {
+    border: 5px solid rgb(71, 238, 250);
+    background-color: rgb(166, 243, 248);
+    margin: 20px 50px;
+    padding: 20px;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.labelClass {
+    width: 120px;        /* key line */
+    font-weight: 600;
+}
+
+.item input {
+    flex: 1;
+    padding: 5px;
+}
+    </style>
+</head>
+<body>
+   <div class="formcontainer">
+
+  <div class="item">
+    <label for="firstname" class="labelClass">First Name</label>
+    <input type="text" id="firstname">
+  </div>
+
+  <div class="item">
+    <label for="lastname" class="labelClass">Last Name</label>
+    <input type="text" id="lastname">
+  </div>
+
+  <div class="item">
+    <label for="college" class="labelClass">College</label>
+    <input type="text" id="college">
+  </div>
+
+  <div class="item">
+    <label for="email" class="labelClass">Email ID</label>
+    <input type="email" id="email">
+  </div>
+
+  <div class="item">
+    <label for="phnumber" class="labelClass">Phone Number</label>
+    <input type="number" id="phnumber">
+  </div>
+
+</div>
+</body>
+</html>

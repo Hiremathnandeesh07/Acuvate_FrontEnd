@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .formcontainer {
+    border: 5px solid rgb(71, 238, 250);
+    background-color: rgb(166, 243, 248);
+    margin: 20px 50px;
+    padding: 20px;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.labelClass {
+    width: 120px;        /* key line */
+    font-weight: 600;
+}
+
+.item input {
+    flex: 1;
+    padding: 5px;
+}
+    </style>
+</head>
+<body>
+   <div class="formcontainer">
+<fieldset>
+  <legend>Personal - Data </legend>
+  <div class="item">
+    <label for="firstname" class="labelClass">First Name</label>
+    <input type="text" id="firstname">
+  </div>
+
+  <div class="item">
+    <label for="lastname" class="labelClass">Last Name</label>
+    <input type="text" id="lastname">
+  </div>
+</fieldset>
+<br>
+  <div class="item">
+    <label for="college" class="labelClass">College</label>
+    <input type="text" id="college">
+  </div>
+
+  <div class="item">
+    <label for="email" class="labelClass">Email ID</label>
+    <input type="email" id="email" required>
+  </div>
+
+  <div class="item">
+    <label for="phnumber" class="labelClass">Phone Number</label>
+    <input type="number" id="phnumber">
+  </div>
+
+
+
+  <div class="item">
+   <label for="gender" class="labelClass">Gender</label>
+    <input type="radio" id="gender" name="gender" value="Male">
+     <label for="gender" class="labelClass">Male</label>
+     <input type="radio" id="gender" name="gender" value="Female">
+     <label for="gender" class="labelClass">Female</label>
+  </div>
+
+
+
+  <div class="item">
+    <label for="cars" class="labelClass" >Select Cars</label>
+    <select name="cars" id="cars" >
+      <option value="volvo">Volvo</option>
+      <option value="bmw">BMW</option>
+      <option value="mercesdes">Mercedes</option>
+    </select>
+  </div>
+
+
+
+  <div class="item"></div>
+<textarea name="briefsummery" id="briefsummery" cols="30" rows="10"> write something.......</textarea>
+  
+
+
+
+  <div class="item">
+     <input list="browsers">
+  <datalist id="browsers">
+    <option value="Edge">
+    <option value="Firefox">
+    <option value="Chrome">
+    <option value="Opera">
+    <option value="Safari">
+  </datalist>
+  </div>
+
+  <div class="item">
+    <label for="fcolor" class="labelClass">Choose your favorite color: </label>
+    <input type="color" name="fcolor" id="fcolor">
+  </div>
+
+
+  <div class="item">
+    <label for="birthday" class="labelClass"> select BirthDay: </label>
+    <input type="date" name="birthday" id="birthday">
+  </div>
+
+  <div class="item">
+    <label for="birthdaytime" class="labelClass">BirthDay time</label>
+    <input type="datetime-local" id=""birthdaytime>
+  </div>
+
+  <div class="item">
+      <button type="button" style="width: 70px; height:30px
+  ;" onclick="alert('hello everyone')">SUBMIT</button>
+  </div>
+
+
+
+
+
+
+
+
+</div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>jQuery Delay Example</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+      #box {
+        width: 200px;
+        height: 200px;
+        background: red;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="box"></div>
+    <br />
+
+    <button id="btn">Click Me</button>
+    <script>
+      $(document).ready(function () {
+        $("#btn").click(function () {
+          $("#box").fadeOut(1000).delay(2000).fadeIn(1000);
+        });
+      });
+    </script>
+  </body>
+</html>

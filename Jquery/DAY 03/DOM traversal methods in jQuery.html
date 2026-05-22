@@ -1,0 +1,127 @@
+<!doctype html>
+<html>
+  <head>
+    <title>jQuery Traversal Methods</title>
+
+<script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+      integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <style>
+      table,
+      tr,
+      td {
+        border: 1px solid black;
+      }
+      td {
+        padding: 10px;
+        font-size: x-large;
+      }
+      .grandparent {
+        border: 1px solid black;
+      }
+    </style>
+   
+  </head>
+  <h1>Heading</h1>
+<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae corrupti possimus ipsa ad laudantium amet labore maxime, temporibus voluptates ea id aperiam libero odit quasi fuga totam inventore explicabo hic tenetur dolore consequatur aspernatur sint molestiae magni? Doloremque excepturi quos consequuntur perspiciatis ipsa dolorem. Possimus rerum consectetur quae dolor sunt.</p>
+<button>this is the button</button>
+
+<button class="btn">this is the button</button>
+
+  <div class="ggparent">
+     <div class="grandparent">
+      <h1>this is heading</h1>
+      <div class="parent">
+        <table>
+          <tr>
+            <td>one</td>
+            <td>one</td>
+            <td>one</td>
+            <td>one</td>
+          </tr>
+          <tr>
+            <td>one</td>
+            <td>one</td>
+            <td>one</td>
+            <td>one</td>
+          </tr>
+          <tr>
+            <td>one</td>
+            <td>one</td>
+            <td>one</td>
+            <td>one</td>
+          </tr>
+          <tr>
+            <td>one</td>
+            <td>one</td>
+            <td>one</td>
+            <td>one</td>
+          </tr>
+        </table>
+
+        <h2>this is heading 1</h2>
+      </div>
+    </div>
+  </div>
+   
+  </body>
+  
+  <script>
+    //even rows
+    $("tr:even").css("background-color", "red");
+
+    // odd rows
+    $("tr:odd").css("background-color", "yellow");
+
+    // first
+    $("tr:first").css("color", "yellow");
+
+    //last
+    $("tr:last").css("color", "green");
+
+    // $(".grandparent")
+    //   .css("background-color", "pink")
+    //   .click(() => {
+    //     setTimeout(() => {
+    //       alert("this is single");
+    //     }, 4000);
+
+    //     $(".grandparent").css("background-color", "green");
+    //   })
+    //   .dblclick(() => {
+    //     alert("this is double click");
+    //     console.log("this is double click happended");
+    //     $(".grandparent").css("background-color", "black");
+    //   });
+
+
+    //* goes till the mentioned parent (do not select the mentioned parent)
+// $("table").parentsUntil(".grandparent").css("background-color","red");
+
+
+// $("tr").last().css("color","red");
+
+
+$("button").click(()=>{
+setInterval(()=>{$("p").slideToggle({
+    duration :500,
+    easing: "easeOutBounce"
+}).css("background-color","pink");
+},1000);
+
+});
+
+// $(".btn").click(()=>{
+// $("p").slideDown({
+//     duration : 2000,
+//     easing: "easeOutBounce"
+// }).css("background-color","pink");
+// })
+
+
+  </script>
+</html>

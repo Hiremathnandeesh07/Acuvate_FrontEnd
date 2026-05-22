@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+      integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        background-color: aliceblue;
+      }
+      .formSection {
+        border: 1px solid black;
+        width: 200px;
+        height: 300px;
+        position: relative;
+        display: none;
+        margin: auto;
+        box-shadow: 2px 2px 2cap;
+      }
+      form {
+        padding: 10px;
+        margin: 40px auto;
+        border: 1px solid palevioletred;
+      }
+      #bcancel {
+        position: absolute;
+        right: 0;
+        top: 0;
+        padding: 10px;
+      }
+      #showForm {
+        margin: 20px;
+        padding: 10px;
+        background-color: palevioletred;
+        border: 3px solid black;
+        box-shadow: 2px 2px 2cap;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="maincontent">
+      <button id="showForm">Show Form</button>
+    </div>
+
+    <div id="formbox" class="formSection">
+      <button id="bcancel">X</button>
+      <form action="" method="post">
+        <label for="fname">First Name</label>
+        <input type="text" id="fname" name="fname" />
+        <label for="lname">Last Name</label>
+        <input type="text" id="lname" name="lname" />
+      </form>
+    </div>
+
+    <script>
+      $("#showForm").click(() => {
+        $("#formbox").fadeIn(1500);
+        $("#maincontent").css("filter", "blur(5px)");
+      });
+
+      $("#bcancel").click(() => {
+        $("#formbox").hide();
+        $("#maincontent").css("filter", "none");
+      });
+    </script>
+  </body>
+</html>

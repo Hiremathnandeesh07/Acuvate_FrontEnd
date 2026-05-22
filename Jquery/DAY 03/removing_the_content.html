@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Removing Elements</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+      $(document).ready(function () {
+        $("#removeBtn").click(function () {
+          $("#box").remove();
+        });
+
+        $("#emptyBtn").click(function () {
+          $("#box").empty();
+        });
+
+        $("#detachBtn").click(function () {
+          $("#box").detach();
+        });
+      });
+    </script>
+  </head>
+
+  <body>
+    <div id="box">
+      <h2>Welcome to jQuery</h2>
+      <p>This is content.</p>
+    </div>
+
+    <br />
+
+    <button id="removeBtn">remove()</button>
+
+    <button id="emptyBtn">empty()</button>
+
+    <button id="detachBtn">detach()</button>
+  </body>
+</html>
