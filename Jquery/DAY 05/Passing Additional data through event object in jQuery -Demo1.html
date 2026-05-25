@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Passing Data to Events</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  </head>
+  <body>
+    <button id="btn1">Button 1</button>
+    <button id="btn2">Button 2</button>
+
+    <script>
+      function showMessage(event) {
+        alert(event.data.message);
+      }
+
+      $("#btn1").on(
+        "click",
+        {
+          message: "Hello from Button 1",
+        },
+        showMessage
+      );
+
+      $("#btn2").on(
+        "click",
+        {
+          message: "Hello from Button 2",
+        },
+        showMessage
+      );
+    </script>
+  </body>
+</html>
+see less Reply in thread has context menu Post in channel

@@ -44,7 +44,8 @@
         let top = box.position().top;
 
         if (e.key === "ArrowRight") {
-          box.css("left", step + "px");
+          $("#box").css("background-color", "pink");
+          box.css("left", left+step + "px");
         }
         else if (e.key === "ArrowLeft") {
           box.css("left", left - step + "px");

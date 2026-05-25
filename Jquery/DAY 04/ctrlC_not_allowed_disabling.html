@@ -1,0 +1,25 @@
+<!doctype html>
+
+<html>
+  <head>
+    <title>Shortcut Example</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  </head>
+
+  <body>
+    <h2>Keyboard Shortcut Example - Ctrl+C disable</h2>
+
+    <script>
+      $(document).keydown(function (event) {
+        // CTRL + C
+
+        if (event.ctrlKey && event.which == 67) {
+          event.preventDefault();
+
+          alert("Copy is not allowed (Ctrl+C)");
+        }
+      });
+    </script>
+  </body>
+</html>

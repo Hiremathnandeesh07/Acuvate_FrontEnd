@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <title>Document</title>
+    <style>
+      input {
+        padding: 30px;
+        font-size: x-large;
+        border: 2px solid brown;
+      }
+    </style>
+  </head>
+  <body>
+    <input type="text" name="userdata" id="usersdata" />
+    <p id="result">you typed : <span></span></p>
+    <p id="counts">count of letters : <span></span></p>
+
+    <script>
+      let count = 0;
+      $("#usersdata").keyup(function (e) {
+        let readdata = $(this).val();
+        $(this).css("background-color", "blueviolet");
+        $("#result").children().html(readdata);
+        $("#counts").children().html(readdata.length);
+      });
+
+      $("#usersdata").keydown(function (e) {
+        $(this).css("background-color", "rgb(188, 142, 142)");
+      });
+    </script>
+  </body>
+</html>

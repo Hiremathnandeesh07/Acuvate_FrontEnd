@@ -1,0 +1,25 @@
+<!doctype html>
+
+<html>
+  <head>
+    <title>Modular Event Handler</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  </head>
+
+  <body>
+    <button id="btn">Click Me</button>
+
+    <script>
+      // Separate Function
+
+      function showMessage() {
+        alert("Button Clicked");
+      }
+
+      // Attach Event
+
+      $("#btn").click(showMessage);
+    </script>
+  </body>
+</html>

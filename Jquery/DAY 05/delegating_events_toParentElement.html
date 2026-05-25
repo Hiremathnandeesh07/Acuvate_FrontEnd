@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Delegated Events</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  </head>
+  <body>
+    <button id="add">Add Item</button>
+
+    <ul id="list">
+      <li>Item 1</li>
+    </ul>
+
+    <script>
+      $("#list").on("click", "li", function () {
+        alert($(this).text());
+      });
+
+      $("#add").click(function () {
+        $("#list").append("<li>New Item</li>");
+      });
+    </script>
+  </body>
+</html>

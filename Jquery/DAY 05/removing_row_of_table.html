@@ -1,0 +1,42 @@
+<!doctype html>
+
+<html>
+  <head>
+    <title>Delete Rows</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+  </head>
+
+  <body>
+    <button id="addRow">Add Row</button>
+
+    <table border="1" id="table">
+      <tr>
+        <td>Row 1</td>
+
+        <td><button class="delete">Delete</button></td>
+      </tr>
+    </table>
+
+    <script>
+      $("#table").on("click", ".delete", function () {
+        $(this).closest("tr").remove();
+      });
+
+      $("#addRow").click(function () {
+        $("#table").append(
+          "<tr><td>New Row</td><td><button class='delete'>Delete</button></td></tr>"
+        );
+      });
+
+      $("#table").on("mouseenter", "tr", function () {
+        $(this).animate({ backgroundColor: "red" }, 300);
+      });
+
+      $("#table").on("mouseenter", "tr", function () {
+        $(this).animate({ backgroundColor: "" }, 300);
+      });
+    </script>
+  </body>
+</html>

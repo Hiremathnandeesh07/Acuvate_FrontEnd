@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Multiple Events</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  </head>
+  <body>,
+    <button id="btn">Click or Double Click Me</button>
+
+    <script>
+      $("#btn").on("click dblclick", function () {
+        alert("Button event triggered");
+      });
+    </script>
+  </body>
+</html>

@@ -20,10 +20,10 @@
       button {
         padding: 8px 15px;
       }
-      #message{
-     margin-top: 15px;
-     font-weight: bold;
-   }    
+      #message {
+        margin-top: 15px;
+        font-weight: bold;
+      }
     </style>
   </head>
   <body>
@@ -33,6 +33,12 @@
     <button id="loginBtn">Login</button>
     <p id="message"></p>
     <script>
+      $("#username, #password").on("keydown", function (e) {
+        if (e.key === "Enter") {
+          $("#loginBtn").click();
+        }
+      });
+
       $("#loginBtn").click(function () {
         let username = $("#username").val();
         let password = $("#password").val();

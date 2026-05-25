@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <title>Document</title>
+  </head>
+  <body>
+    <button id="add">add list item</button>
+    <ul id="list">
+      <li>item no 1</li>
+    </ul>
+
+    <script>
+      $("#add").on("click", function () {
+        $("#list").append("<li>new item</li>");
+      });
+
+      $("#list").on("click",function () {
+        alert("clicked");
+      });
+    </script>
+  </body>
+</html>
