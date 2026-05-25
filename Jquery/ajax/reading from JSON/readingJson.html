@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+  <head>
+    <title>AJAX Example2</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  </head>
+
+  <body>
+    <h2>AJAX Demo2</h2>
+    <button id="btnLoad">Load json Data</button>
+
+    <div id="result"></div>
+
+    <script>
+      $("#btnLoad").click(function () {
+        $.ajax({
+          url: "data.json",
+
+          type: "GET",
+
+          dataType: "json",
+
+          success: function (data) {
+            document.write("Name :" + data.name);
+            document.write("<br>Course :" + data.course);
+            document.write("<br>Duration :" + data.duration);
+          },
+        });
+      });
+    </script>
+  </body>
+</html>

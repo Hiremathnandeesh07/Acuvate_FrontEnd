@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <!-- Add jQuery if you're using $ -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  </head>
+  <body>
+    <p id="result"></p>
+
+    <script>
+      async function getUsers() {
+        let response = await fetch(
+          "https://jsonplaceholder.typicode.com/users"
+        );
+
+        let data = await response.json(); // ✅ already JS object
+        let finalResult = JSON.stringify(data);
+
+        // Convert object to string for display
+        $("#result").html(finalResult);
+      }
+
+      getUsers();
+    </script>
+  </body>
+</html>

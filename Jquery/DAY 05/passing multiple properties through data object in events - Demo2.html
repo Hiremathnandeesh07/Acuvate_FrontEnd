@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Multiple Data Example</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  </head>
+  <body>
+    <button id="studentBtn">Show Student</button>
+
+    <script>
+      $("#studentBtn").on(
+        "click",
+        {
+          name: "Surya",
+          course: "jQuery",
+          duration: "30 Days",
+        },
+        function (event) {
+          alert(
+            "Name: " +
+              event.data.name +
+              "\nCourse: " +
+              event.data.course +
+              "\nDuration: " +
+              event.data.duration
+          );
+        }
+      );
+    </script>
+  </body>
+</html>
